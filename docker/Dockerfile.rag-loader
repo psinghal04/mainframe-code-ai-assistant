@@ -1,0 +1,42 @@
+ARG CACHE_BUST=1
+
+
+# Define build argument
+ARG USE_CUSTOM_CA=false
+
+# Stage for environments with a custom corporate CA certificate (e.g., Zscaler)
+FROM python:3.10-slim AS custom-ca-true
+
+# Copy Zscaler root CA certificate into the container
+COPY ZscalerRootCA.crt /usr/local/share/ca-certificates/zscaler-root-ca.crt
+COPY ZscalerRootCA.crt /etc/ssl/certs/zscaler-root-ca.crt
+
+# Set environment variable for requests CA bundle
+ENV REQUESTS_CA_BUNDLE=/etc/ssl/certs/zscaler-root-ca.crt
+
+# Install required certificates and update CA certificates
+RUN apt-get update && apt-get install -y \
+    ca-certificates && \
+    update-ca-certificates
+
+# Stage for environments without a custom CA certificate
+FROM python:3.10-slim AS custom-ca-false
+
+# Use the appropriate stage based on the USE_CUSTOM_CA argument
+FROM custom-ca-${USE_CUSTOM_CA:-false} as builder
+
+RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Copy requirements file
+COPY ../requirements-rag-loader.txt /tmp/requirements-rag-loader.txt
+
+# Install dependencies from requirements file
+RUN pip install --no-cache-dir -r /tmp/requirements-rag-loader.txt
+
+COPY ../ragloader/embedding.py .
+COPY ../ragloader/ingesting_chunking.py .
+COPY ../ragloader/main.py .
+
+CMD ["python", "main.py"]

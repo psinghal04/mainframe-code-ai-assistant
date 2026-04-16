@@ -1,0 +1,48 @@
+# app/Dockerfile
+
+# Define build argument
+ARG USE_CUSTOM_CA=false
+
+# Stage for environments with a custom corporate CA certificate (e.g., Zscaler)
+FROM python:3.10-slim AS custom-ca-true
+
+# Copy Zscaler root CA certificate into the container
+COPY ZscalerRootCA.crt /usr/local/share/ca-certificates/zscaler-root-ca.crt
+COPY ZscalerRootCA.crt /etc/ssl/certs/zscaler-root-ca.crt
+
+# Set environment variable for requests CA bundle
+ENV REQUESTS_CA_BUNDLE=/etc/ssl/certs/zscaler-root-ca.crt
+
+# Install required certificates and update CA certificates
+RUN apt-get update && apt-get install -y \
+    ca-certificates && \
+    update-ca-certificates
+
+# Stage for environments without a custom CA certificate
+FROM python:3.10-slim AS custom-ca-false
+
+# Use the appropriate stage based on the USE_CUSTOM_CA argument
+FROM custom-ca-${USE_CUSTOM_CA:-false} as builder
+
+# Copy requirements file
+COPY ../requirements-ui.txt /tmp/requirements-ui.txt
+
+# Install dependencies from requirements file
+RUN pip install --no-cache-dir -r /tmp/requirements-ui.txt
+
+FROM builder
+
+# Set working directory
+WORKDIR /app
+
+# Copy Streamlit app and user data file
+COPY ../ui/app.py /app/
+COPY ../ui/user_data.json /app/
+COPY ../.env /app
+
+
+# Expose Streamlit's default port
+EXPOSE 8501
+
+# Run the Streamlit app
+CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]

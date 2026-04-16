@@ -1,0 +1,47 @@
+
+CardDemo Admin Menu – Mainframe Security Management Overview
+
+This document outlines the functionality and backend mapping of the CardDemo Admin Menu screen, part of the AWS Mainframe Modernization project. The interface is accessed through a 3270 terminal emulator and provides administrative control over user security functions.
+
+1. Interface Overview
+
+- Transaction Code: CA00
+- Program: COADM01C
+- Application: CardDemo
+- Label: AWS Mainframe Modernization
+- Date/Time of Screenshot: 07/19/22, 21:43:12
+
+This screen is the administration console used for security-related user management tasks, accessible by privileged users via mainframe terminal emulation over TN3270.
+
+2. Admin Menu Options
+
+The admin interface displays four main options related to user account management, each marked with a "(Security)" label indicating their administrative scope:
+
+01. User List (Security)
+02. User Add (Security)
+03. User Update (Security)
+04. User Delete (Security)
+
+These options allow administrators to perform actions such as listing, creating, updating, and deleting user accounts within the system.
+
+3. Backend Program Mappings
+
+Each function is associated with a specific set of transaction codes, BMS screen maps, and COBOL programs. This mapping is essential for identifying and modifying program logic or resolving issues.
+
+| Function       | Tran Code | BMS Map   | COBOL Program |
+|----------------|-----------|-----------|----------------|
+| Admin Menu     | CA00      | COADM01   | COADM01C       |
+| List Users     | CU00      | COUSR00   | COUSR00C       |
+| Add User       | CU01      | COUSR01   | COUSR01C       |
+| Update User    | CU02      | COUSR02   | COUSR02C       |
+| Delete User    | CU03      | COUSR03   | COUSR03C       |
+
+4. User Interaction
+
+Users select an option by typing the corresponding number. Navigation is straightforward:
+- ENTER = Continue to the selected function
+- F3 = Exit the menu or return to the previous screen
+
+5. Conclusion
+
+The Admin Menu within the CardDemo application centralizes critical user security functions in a structured and easily navigable interface. It enables system administrators to maintain control over user provisioning and access lifecycle, aligned with enterprise mainframe security practices.

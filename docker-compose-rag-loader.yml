@@ -1,0 +1,10 @@
+
+services:
+  ui:
+    image: psinghal04/mainframe-code-ai-assistant-rag-loader:v0.1
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.rag-loader
+    volumes:
+      - ./data:/app/data
+      - ./sme-notes:/app/sme-notes

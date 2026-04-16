@@ -1,0 +1,32 @@
+
+Application Flow – Administration User
+
+This application flow outlines the interaction pathway for an Administration User, providing access to user management functionalities through a structured interface.
+
+1. Admin Login and Navigation
+
+- Login (Login Screen):
+  - The administrator begins the session by logging in through a secure login screen.
+
+- Menu (Admin Menu):
+  - Upon successful authentication, the admin is directed to the main administration menu, serving as the central navigation hub.
+
+2. User Management Module
+
+The core of the administration functionality revolves around user management. This module allows the admin to perform the following actions:
+
+- Add User:
+  - Enables the creation of new user accounts, with options to assign roles, access levels, and other necessary credentials.
+
+- Update User:
+  - Provides functionality to modify existing user details, such as roles, contact information, or access permissions.
+
+- List Users:
+  - Displays a comprehensive list of all users within the system. This view may include filters and sorting capabilities to manage large user bases efficiently.
+
+- Delete User:
+  - Allows removal of user accounts from the system. Proper validations and audit checks are typically integrated to ensure compliance and prevent accidental deletions.
+
+Conclusion
+
+This administration user flow provides a clear and controlled pathway for managing users in the system. Through a streamlined login interface and centralized user management menu, administrators can efficiently perform core tasks like onboarding, maintenance, and deprovisioning of users, ensuring security and operational continuity.

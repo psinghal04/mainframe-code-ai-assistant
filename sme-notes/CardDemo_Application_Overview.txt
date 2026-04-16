@@ -1,0 +1,34 @@
+
+CardDemo Application Overview
+
+The CardDemo Application is architecturally divided into two primary functional segments: Online and Batch. This division allows for real-time user interactions as well as scheduled backend data processing.
+
+1. Online Operations
+
+This section of the application supports real-time, user-initiated functions. It is composed of the following key components:
+
+- Account & Card Management (List/View/Update):
+  - Enables users to perform essential operations on accounts and cards including listing records, viewing details, and performing updates.
+
+- Transaction Details (List/View/Add):
+  - Allows users to retrieve and view transaction history and details. Users can also add new transactions to the system.
+
+- Reports (View):
+  - Provides access to reports for operational or analytical purposes. Users can view predefined or generated reports as needed.
+
+- Bill Pay (Add):
+  - Supports the ability to add or schedule bill payments related to accounts and transactions.
+
+2. Batch Operations
+
+Batch processes handle data ingestion and periodic updates behind the scenes. These are automated tasks that ensure data integrity and reporting consistency:
+
+- Load Initial Data:
+  - Facilitates the initial population of system data for accounts, cards, and transactions.
+
+- Process Daily/Monthly Statements and Reports:
+  - Executes scheduled jobs that generate statements and analytical reports on a daily or monthly basis. This includes reconciliation, billing, and compliance reporting.
+
+Conclusion
+
+The CardDemo Application provides a balanced structure that caters to both real-time and scheduled processing needs. The online section enhances user interactivity and transaction processing, while the batch section ensures data consistency, scalability, and automation of routine operations.

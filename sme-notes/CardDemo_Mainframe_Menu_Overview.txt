@@ -1,0 +1,57 @@
+
+CardDemo Mainframe Terminal Menu – Application Overview
+
+This document describes the user interface and program mapping of the CardDemo mainframe application, modernized under the AWS Mainframe Modernization initiative. The interface represents a traditional 3270 terminal screen used for navigating core application functions.
+
+1. Interface Overview
+
+- Transaction Code: CM00
+- Program: COMEN01C
+- Application: CardDemo
+- Environment: AWS Mainframe Modernization
+- Date/Time of Screenshot: 07/19/22, 21:41:45
+
+This interface is a main menu screen, likely accessed through a TN3270 protocol by mainframe terminal emulators.
+
+2. Menu Options
+
+Users are presented with 10 numbered menu options to perform different operations related to account, credit card, and transaction management:
+
+01. Account View
+02. Account Update
+03. Credit Card List
+04. Credit Card View
+05. Credit Card Update
+06. Transaction List
+07. Transaction View
+08. Transaction Add
+09. Transaction Reports
+10. Bill Payment
+
+Navigation is keyboard-driven. The prompt at the bottom allows the user to select an option using its corresponding number. The keys ENTER and F3 are used to proceed or exit the screen, respectively.
+
+3. Backend Program Mappings
+
+Each menu option is mapped to specific components of the mainframe backend:
+- Transaction Code (Tran)
+- BMS Map (screen layout definition)
+- COBOL Program (business logic)
+
+| Function            | Tran Code | BMS Map   | COBOL Program  |
+|---------------------|-----------|-----------|----------------|
+| Account View        | CAWV      | COACTVW   | COACTVWC       |
+| Account Update      | CAUP      | COACTUP   | COACTUPC       |
+| Credit Card List    | CCLL      | COCRDL1   | COCRDL1C       |
+| Credit Card View    | CCDL      | COCRDSL   | COCRDSLC       |
+| Credit Card Update  | CCUP      | COCRDUP   | COCRDUPC       |
+| Transaction List    | CT00      | COTRN00   | COTRN00C       |
+| Transaction View    | CT01      | COTRN01   | COTRN01C       |
+| Transaction Add     | CT02      | COTRN02   | COTRN02C       |
+| Transaction Reports | CR00      | CORPT00   | CORPT00C       |
+| Bill Payment        | CB00      | COBILL00  | COBILL00C      |
+
+These mappings are crucial for system administrators and developers who maintain or troubleshoot the application. Each transaction invokes a specific combination of map and program to render the screen and process the logic.
+
+4. Conclusion
+
+The CardDemo main menu exemplifies a structured and modular mainframe application interface. Through simple numeric inputs, users can interact with complex backend processes, reflecting the operational efficiency of mainframe systems still widely in use across financial and enterprise sectors.

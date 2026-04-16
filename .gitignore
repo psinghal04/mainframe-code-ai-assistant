@@ -1,0 +1,5 @@
+.env
+ZscalerRootCA.crt
+output/
+data/
+ui/user_data.json

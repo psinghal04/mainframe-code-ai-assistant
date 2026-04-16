@@ -1,0 +1,14 @@
+# UI Component Dependencies
+# Streamlit framework
+streamlit==1.51.0
+
+# HTTP requests
+requests==2.32.5
+
+# Environment configuration
+python-dotenv==1.2.1
+dotenv==0.9.9
+
+# Data visualization and processing
+pandas==2.3.3
+altair==5.5.0

@@ -1,0 +1,56 @@
+
+Application Flow Overview: Back Office User
+
+This application flow outlines the structured navigation and functional modules available to back office users of the system. The flow begins with the authentication process and expands into distinct functional areas that support operational tasks, including account management, card administration, transaction processing, and bill payment.
+
+1. Entry Point: User Login and Main Menu
+
+- Login Screen: The user initiates their session by authenticating through the login interface. This is a secure access point for all subsequent activities.
+- Main Menu: Upon successful login, the user is presented with a menu that acts as a gateway to various functional modules.
+
+2. Account Management Module
+
+This section is dedicated to managing customer account-related data and operations.
+
+- View Account (Read-only):
+  - Allows users to access detailed account information without modification privileges.
+  - A subsequent option is available to View Card, offering read-only access to card-related data linked to the account.
+
+- Update Account (Edit Capabilities):
+  - Empowers the user to make changes to customer account information.
+  - Includes the ability to Update Card, enabling updates to card-specific data.
+
+3. Card Management Module
+
+This segment supports card-centric operations:
+
+- List Cards:
+  - Displays all cards associated with the accounts, allowing users to manage card information.
+  - Provides a consolidated view and interface for updating card-related data.
+
+4. Transactions Module
+
+The transaction functionality is segmented to support various financial operations:
+
+- View Transaction Details:
+  - Allows users to view the details of individual transactions for a specific account or card.
+
+- List Transactions:
+  - Displays a list of all transactions, providing an overview or summary view.
+
+- Add Transaction:
+  - Enables the manual addition of new transactions, useful for adjustments, corrections, or back-office reconciliation.
+
+5. Bill Pay Module
+
+Dedicated to financial settlement and reporting:
+
+- Pay Balance:
+  - Facilitates bill payment functionality, allowing the user to initiate and process payments.
+
+- Report Transactions:
+  - Provides the ability to request transaction reports, supporting audits, reconciliations, and account review activities.
+
+Conclusion
+
+The back office application flow provides a clear, role-specific structure that ensures efficient navigation and task execution. Each module is logically segmented to isolate responsibilities such as account management, transaction processing, and reporting. The flow ensures operational clarity and supports both read-only and update-enabled activities based on user roles and permissions.
